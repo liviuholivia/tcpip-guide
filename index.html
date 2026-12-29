@@ -24,7 +24,11 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *,*::before,*::after{animation:none!important;transition:none!important} }
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *,*::before,*::after{animation:none!important;transition:none!important} .layer:hover{transform:none} }
+:root{--nav-offset:5.5rem}
+button:disabled{opacity:.55;cursor:not-allowed}
+.print-only{display:none!important}
+.noscript-note{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;font-weight:600}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;line-height:1.65;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
 a{color:var(--accent);text-underline-offset:3px}
@@ -45,7 +49,8 @@ nav.toc{position:sticky;top:0;z-index:20;background:var(--bg);padding:.6rem 0;bo
 nav.toc ul{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;list-style:none;margin:0;padding:0}
 nav.toc a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .95rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
 nav.toc a:hover{border-color:var(--accent)}
-section{margin-top:2.4rem;scroll-margin-top:5.5rem}
+section,#detail{scroll-margin-top:var(--nav-offset)}
+section{margin-top:2.4rem}
 h2{font-size:clamp(1.45rem,4vw,2rem);line-height:1.3;margin:0 0 .5rem}
 h3{font-size:1.15rem;margin:1.2rem 0 .4rem}
 .sub{color:var(--muted);max-width:820px;margin:.2rem 0 1.1rem}
@@ -114,6 +119,8 @@ fieldset{min-width:0}
 .steps li{border:1px solid var(--line);border-radius:14px;background:var(--surface2);padding:.85rem 1rem;opacity:.75}
 .steps li.current{opacity:1;border-color:var(--focus);box-shadow:0 0 0 2px var(--focus)}
 .steps .step-head{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-weight:800}
+.steps .step-jump{background:none;border:0;color:inherit;font:inherit;font-weight:800;text-align:start;padding:.2rem .3rem;border-radius:8px}
+.steps .step-jump:hover{text-decoration:underline;text-underline-offset:3px}
 .steps p{margin:.4rem 0 0}
 .progress{height:12px;background:var(--chip);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:1rem}
 .progress>div{height:100%;background:var(--accent);width:12.5%;transition:width .3s ease}
@@ -148,15 +155,25 @@ footer .credit{font-size:1rem;color:var(--ink);font-weight:600}
   .layer[data-layer="4"]{width:92%} .layer[data-layer="3"]{width:96%} .layer[data-layer="2"],.layer[data-layer="1"]{width:100%}
   .port-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .port-table,.port-table tbody,.port-table tr,.port-table td{display:block;width:100%}
+  .port-table caption{display:block;width:100%}
   .port-table tr{border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;padding:.4rem .2rem;background:var(--surface)}
   .port-table td{border:0;padding:.3rem .7rem}
   .port-table td::before{content:attr(data-label)": ";font-weight:700}
+  .port-table td[data-tcpip]::after{content:" · TCP/IP: " attr(data-tcpip);font-weight:700}
 }
 @media print{
-  nav.toc,.controls,.toggle-row,.symptoms,.search-box{display:none!important}
+  :root{--bg:#fff;--surface:#fff;--surface2:#fff;--ink:#000;--muted:#222;--line:#888;--accent:#075985;--accent-ink:#fff;--chip:#eee;--ok:#14532d;--bad:#991b1b;--shadow:none}
+  nav.toc,.controls,.toggle-row,.symptoms,#search,.skip,.progress,#detail,#scenarioBox,#symptomBox{display:none!important}
+  .print-only{display:block!important}
   body{background:#fff;color:#000}
   .card{box-shadow:none}
   .steps li{opacity:1}
+  .layer,.tag,code,.cmd{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section{margin-top:1.4rem}
+  h2,h3{break-after:avoid}
+  .port-table tr,.quiz-q,.steps li{break-inside:avoid}
+  .print-layer{margin-top:1rem}
+  a{color:#000;text-decoration:none}
 }
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"></head>
@@ -186,7 +203,8 @@ footer .credit{font-size:1rem;color:var(--ink);font-weight:600}
   </ul>
 </nav>
 
-<main id="main">
+<main id="main" tabindex="-1">
+<noscript><p class="noscript-note">ההסברים האינטראקטיביים (פירמידה, חיפוש, סימולציה וחידון) דורשים JavaScript. הטבלאות וההשוואות שבהמשך העמוד זמינות גם בלעדיו.</p></noscript>
 <section id="search" aria-labelledby="search-h">
   <h2 id="search-h">חיפוש פרוטוקול, פורט או מונח</h2>
   <p class="sub">הקלידו שם בעברית או באנגלית, או מספר פורט — למשל <span dir="ltr">DNS</span>, ‏<span dir="ltr">443</span>, ראוטר או <span dir="ltr">DHCP</span>. לחיצה על תוצאה תפתח את השכבה המתאימה.</p>
@@ -194,7 +212,7 @@ footer .credit{font-size:1rem;color:var(--ink);font-weight:600}
     <label for="q">חיפוש במדריך</label>
     <div class="search-row">
       <input id="q" type="search" autocomplete="off" placeholder="לדוגמה: HTTPS, 53, חומת אש, MAC…">
-      <button type="button" id="clearSearch" class="btn secondary">ניקוי</button>
+      <button type="button" id="clearSearch" class="btn secondary" disabled>ניקוי</button>
     </div>
     <p id="searchStatus" role="status" aria-live="polite"></p>
     <ul id="searchResults"></ul>
@@ -228,6 +246,7 @@ footer .credit{font-size:1rem;color:var(--ink);font-weight:600}
   </div>
   <p class="flow-note">בשליחה: יישום ← תעבורה ← אינטרנט ← גישה לרשת ← החוצה לכבל או לאוויר. בקבלה הסדר מתהפך, וכל שכבה מסירה את הכותרת שלה ומעבירה הלאה.</p>
   <article class="card detail" id="detail" aria-live="polite" tabindex="-1"></article>
+  <div class="print-only" id="printLayers" aria-hidden="true"></div>
   <div class="card" style="margin-top:1rem">
     <h3 style="margin-top:0">הערה חשובה: 4 שכבות או 5?</h3>
     <p>המודל המקורי של TCP/IP מוגדר בארבע שכבות, כשהשכבה התחתונה מאחדת את מה שב־OSI הן שכבה פיזית ושכבת קו הנתונים. בספרי לימוד רבים מפצלים אותה לשתיים ומלמדים מודל של חמש שכבות (פיזית, קו נתונים, רשת, תעבורה, יישום) — זו אותה חלוקה בדיוק, רק עם פירוט גדול יותר למטה. במדריך הזה נצמדים לארבע השכבות המקוריות.</p>
@@ -283,12 +302,12 @@ footer .credit{font-size:1rem;color:var(--ink);font-weight:600}
       <thead><tr><th scope="col">OSI</th><th scope="col">TCP/IP</th><th scope="col">מה קורה שם</th><th scope="col">דוגמאות</th></tr></thead>
       <tbody>
         <tr><td data-label="OSI">7 · יישום</td><td data-label="TCP/IP" rowspan="3"><strong>4 · יישום</strong></td><td data-label="מה קורה">שירותים לתוכנות המשתמש</td><td data-label="דוגמאות" dir="ltr">HTTP, DNS, SMTP</td></tr>
-        <tr><td data-label="OSI">6 · תצוגה</td><td data-label="מה קורה">קידוד, הצפנה, דחיסה</td><td data-label="דוגמאות" dir="ltr">TLS, JPEG, UTF-8</td></tr>
-        <tr><td data-label="OSI">5 · שיחה</td><td data-label="מה קורה">פתיחת וניהול שיחות בין תוכנות</td><td data-label="דוגמאות" dir="ltr">SIP, NetBIOS</td></tr>
+        <tr><td data-label="OSI" data-tcpip="4 · יישום">6 · תצוגה</td><td data-label="מה קורה">קידוד, הצפנה, דחיסה</td><td data-label="דוגמאות" dir="ltr">TLS, JPEG, UTF-8</td></tr>
+        <tr><td data-label="OSI" data-tcpip="4 · יישום">5 · שיחה</td><td data-label="מה קורה">פתיחת וניהול שיחות בין תוכנות</td><td data-label="דוגמאות" dir="ltr">SIP, NetBIOS</td></tr>
         <tr><td data-label="OSI">4 · תעבורה</td><td data-label="TCP/IP"><strong>3 · תעבורה</strong></td><td data-label="מה קורה">הובלה אמינה או מהירה, פורטים</td><td data-label="דוגמאות" dir="ltr">TCP, UDP</td></tr>
         <tr><td data-label="OSI">3 · רשת</td><td data-label="TCP/IP"><strong>2 · אינטרנט</strong></td><td data-label="מה קורה">כתובות לוגיות וניתוב בין רשתות</td><td data-label="דוגמאות" dir="ltr">IP, ICMP, OSPF</td></tr>
         <tr><td data-label="OSI">2 · קו נתונים</td><td data-label="TCP/IP" rowspan="2"><strong>1 · גישה לרשת</strong></td><td data-label="מה קורה">מסגרות וכתובות MAC ברשת המקומית</td><td data-label="דוגמאות" dir="ltr">Ethernet, Wi-Fi, ARP</td></tr>
-        <tr><td data-label="OSI">1 · פיזית</td><td data-label="מה קורה">אותות חשמליים, אור או רדיו על המדיום</td><td data-label="דוגמאות">כבל נחושת, סיב, גלי רדיו</td></tr>
+        <tr><td data-label="OSI" data-tcpip="1 · גישה לרשת">1 · פיזית</td><td data-label="מה קורה">אותות חשמליים, אור או רדיו על המדיום</td><td data-label="דוגמאות">כבל נחושת, סיב, גלי רדיו</td></tr>
       </tbody>
     </table>
     <div class="two">
@@ -335,6 +354,7 @@ footer .credit{font-size:1rem;color:var(--ink);font-weight:600}
     <button type="button" data-scenario="dns" aria-pressed="false">שאילתת DNS</button>
   </div>
   <div class="card" id="scenarioBox" aria-live="polite"></div>
+  <div class="print-only" id="printScenarios" aria-hidden="true"></div>
   <div class="card" style="margin-top:1rem">
     <table class="port-table">
       <caption>השוואה מלאה בין TCP ל־UDP</caption>
@@ -365,6 +385,7 @@ footer .credit{font-size:1rem;color:var(--ink);font-weight:600}
       <button type="button" data-symptom="oneapp" aria-pressed="false">רק תוכנה אחת לא עובדת</button>
     </div>
     <div id="symptomBox" aria-live="polite"></div>
+    <div class="print-only" id="printSymptoms" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -478,20 +499,28 @@ var LAYERS = {
 };
 
 var detailEl = document.getElementById("detail");
+var currentLayer = null;
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
-function renderLayer(n, focus){
+function reducedMotion(){return window.matchMedia("(prefers-reduced-motion: reduce)").matches;}
+function scrollToEl(el){
+  el.scrollIntoView({behavior: reducedMotion() ? "auto" : "smooth", block:"start"});
+}
+/* keep anchored headings clear of the sticky nav, whatever height it wraps to */
+function syncNavOffset(){
+  var nav=document.querySelector("nav.toc");
+  if(nav) document.documentElement.style.setProperty("--nav-offset",(nav.offsetHeight+14)+"px");
+}
+window.addEventListener("resize",syncNavOffset);
+syncNavOffset();
+
+function layerHTML(n){
   var L = LAYERS[n];
-  document.querySelectorAll(".layer").forEach(function(b){
-    b.setAttribute("aria-expanded", b.dataset.layer===String(n) ? "true":"false");
-  });
-  detailEl.style.borderTopColor = L.color;
   var protos = L.protos.map(function(p){
     return "<tr><td data-label='פרוטוקול'><strong dir='ltr'>"+esc(p[0])+"</strong></td><td data-label='תפקיד'>"+esc(p[1])+"</td><td data-label='פורט'><span dir='ltr'>"+esc(p[2])+"</span></td></tr>";
   }).join("");
   var list = function(arr){return "<ul>"+arr.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul>";};
   var cmds = L.cmds.map(function(c){return "<li><code>"+esc(c[0])+"</code><span class='what'>"+esc(c[1])+"</span></li>";}).join("");
-  detailEl.innerHTML =
-    "<h3>"+esc(L.title)+" <span class='muted' dir='ltr'>· "+esc(L.en)+"</span></h3>"+
+  return "<h3>"+esc(L.title)+" <span class='muted' dir='ltr'>· "+esc(L.en)+"</span></h3>"+
     "<p>"+esc(L.role)+"</p>"+
     "<h3>איך זה עובד</h3>"+list(L.how)+
     "<table class='port-table'><caption>פרוטוקולים ופורטים מרכזיים בשכבה</caption>"+
@@ -500,23 +529,56 @@ function renderLayer(n, focus){
     "<div><h3>דוגמה מהשטח</h3><p>"+esc(L.example)+"</p></div></div>"+
     "<h3>תקלות נפוצות בשכבה</h3>"+list(L.faults)+
     "<h3>פקודות בדיקה</h3><ul class='cmds'>"+cmds+"</ul>";
-  if(focus){ detailEl.focus({preventScroll:false}); }
+}
+function renderLayer(n){
+  n=+n; currentLayer=n;
+  document.querySelectorAll(".layer").forEach(function(b){
+    b.setAttribute("aria-expanded", +b.dataset.layer===n ? "true":"false");
+  });
+  detailEl.hidden=false;
+  detailEl.style.borderTopColor = LAYERS[n].color;
+  detailEl.innerHTML = layerHTML(n);
+}
+function collapseLayer(){
+  currentLayer=null;
+  document.querySelectorAll(".layer").forEach(function(b){ b.setAttribute("aria-expanded","false"); });
+  detailEl.hidden=true;
 }
 document.querySelectorAll(".layer").forEach(function(b){
-  b.addEventListener("click", function(){ renderLayer(b.dataset.layer, false); });
+  b.addEventListener("click", function(){
+    var n=+b.dataset.layer;
+    if(currentLayer===n){ collapseLayer(); return; }
+    renderLayer(n);
+    /* the explanation sits below the pyramid; bring it into view if it is off-screen */
+    var r=detailEl.getBoundingClientRect();
+    if(r.top > window.innerHeight*0.85 || r.bottom < 0) scrollToEl(detailEl);
+  });
 });
-renderLayer(4,false);
+renderLayer(4);
+/* print gets every layer, not just the one currently open */
+document.getElementById("printLayers").innerHTML=[4,3,2,1].map(function(n){
+  return "<article class='card detail print-layer' style='border-top-color:"+LAYERS[n].color+"'>"+layerHTML(n)+"</article>";
+}).join("");
 
 /* ---------- search ---------- */
 var INDEX = [];
 var LAYER_NAMES = {4:"שכבת היישום",3:"שכבת התעבורה",2:"שכבת האינטרנט",1:"שכבת הגישה לרשת"};
 Object.keys(LAYERS).forEach(function(n){
-  INDEX.push({name:LAYER_NAMES[n]+" ("+n+")", layer:+n, desc:LAYERS[n].role.split(".")[0]+".", keys:LAYERS[n].en+" שכבה "+n});
-  LAYERS[n].protos.forEach(function(p){
+  var L=LAYERS[n];
+  /* the layer entry carries the full explanation text, so terms that only
+     appear inside "איך זה עובד" / faults / commands are still findable */
+  var full=[L.title,L.en,L.role,L.example]
+    .concat(L.how,L.equipment,L.faults)
+    .concat(L.protos.map(function(p){return p.join(" ");}))
+    .concat(L.cmds.map(function(c){return c.join(" ");}))
+    .join(" ");
+  INDEX.push({name:LAYER_NAMES[n]+" ("+n+")", layer:+n, desc:L.role.split(".")[0]+".",
+              keys:L.en+" שכבה "+n+" TCP/IP", full:full});
+  L.protos.forEach(function(p){
     INDEX.push({name:p[0], layer:+n, desc:p[1]+" · פורט: "+p[2], keys:p[0]+" "+p[2]});
   });
-  LAYERS[n].equipment.forEach(function(e){
-    INDEX.push({name:e.split("—")[0].trim(), layer:+n, desc:e, keys:e});
+  L.equipment.forEach(function(e){
+    INDEX.push({name:e.split("—")[0].split(" (")[0].trim(), layer:+n, desc:e, keys:e});
   });
 });
 [["חומת אש Firewall",3,"מסננת תעבורה לפי כתובות, פורטים ומצב חיבור"],
@@ -532,33 +594,74 @@ Object.keys(LAYERS).forEach(function(n){
  ["VPN רשת פרטית וירטואלית",2,"מנהרה מוצפנת מעל רשת ציבורית, לרוב IPsec או WireGuard"],
  ["MTU",1,"גודל המסגרת המרבי על הקו, בדרך כלל 1500 בייט"],
  ["VLAN",1,"חלוקת מתג אחד לכמה רשתות מקומיות נפרדות"],
- ["Ping",2,"בדיקת הגעה ברמת IP בעזרת ICMP Echo"]
+ ["Ping",2,"בדיקת הגעה ברמת IP בעזרת ICMP Echo"],
+ ["169.254 APIPA",2,"כתובת אוטומטית שמחשב נותן לעצמו כשלא הגיע לשרת DHCP"],
+ ["ipconfig /flushdns",4,"ניקוי מטמון ה־DNS במחשב Windows"]
 ].forEach(function(x){ INDEX.push({name:x[0], layer:x[1], desc:x[2], keys:x[0]}); });
 
-var qEl=document.getElementById("q"), resEl=document.getElementById("searchResults"), stEl=document.getElementById("searchStatus");
+/* normalize Hebrew/English so wifi finds Wi-Fi, סוויץ finds סוויץ',
+   final letters match regular ones, and maqaf/hyphen/slash all separate */
+function norm(s){
+  return String(s).toLowerCase()
+    .replace(/[־\-_\/\\]/g," ")
+    .replace(/["'׳״`.,;:()\[\]{}<>|+=*·–—]/g," ")
+    .replace(/ם/g,"מ").replace(/ן/g,"נ").replace(/ף/g,"פ").replace(/ץ/g,"צ").replace(/ך/g,"כ")
+    .replace(/\s+/g," ").trim();
+}
+INDEX.forEach(function(e){
+  e._name=norm(e.name);
+  e._main=norm(e.name+" "+e.desc+" "+e.keys+" שכבה "+e.layer+" "+LAYER_NAMES[e.layer]);
+  e._all=norm(e._main+" "+(e.full||""));
+});
+function tokenHit(tok, hay){
+  /* a bare number is a port: match it whole, so 80 does not match 802.11 */
+  if(/^\d+$/.test(tok)) return (" "+hay+" ").indexOf(" "+tok+" ")>-1;
+  /* very short tokens (ip, wi, fi) must start a word, not hide inside one */
+  if(tok.length<3) return hay.split(" ").some(function(w){ return w.indexOf(tok)===0; });
+  if(hay.indexOf(tok)>-1) return true;
+  return hay.replace(/ /g,"").indexOf(tok)>-1;
+}
+function allHit(tokens, hay){
+  return tokens.every(function(t){ return tokenHit(t,hay); });
+}
+
+var qEl=document.getElementById("q"), resEl=document.getElementById("searchResults"),
+    stEl=document.getElementById("searchStatus"), clearBtn=document.getElementById("clearSearch");
 function doSearch(){
-  var q=qEl.value.trim().toLowerCase();
+  var raw=qEl.value.trim(), q=norm(raw);
+  clearBtn.disabled=!raw;
   resEl.innerHTML="";
   if(!q){ stEl.textContent=""; return; }
-  var hits=INDEX.filter(function(e){
-    return (e.name+" "+e.desc+" "+e.keys+" "+LAYER_NAMES[e.layer]).toLowerCase().indexOf(q)>-1;
-  }).slice(0,14);
-  stEl.textContent = hits.length ? "נמצאו "+hits.length+" תוצאות. לחצו על תוצאה כדי לפתוח את השכבה שלה." :
-    "לא נמצאה תוצאה עבור \""+qEl.value.trim()+"\". נסו שם פרוטוקול, מספר פורט או מונח אחר.";
-  hits.forEach(function(h){
+  var tokens=q.split(" ");
+  var hits=[];
+  INDEX.forEach(function(e){
+    if(!allHit(tokens,e._all)) return;
+    /* name match first, then the layer itself, then mentions, then full text */
+    var rank=allHit(tokens,e._name)?0:
+             (e.full&&allHit(tokens,e._main))?1:
+             allHit(tokens,e._main)?2:3;
+    hits.push({e:e,rank:rank});
+  });
+  hits.sort(function(a,b){ return a.rank-b.rank || a.e.name.length-b.e.name.length; });
+  var shown=hits.slice(0,14);
+  stEl.textContent = !hits.length ?
+    "לא נמצאה תוצאה עבור \""+raw+"\". נסו שם פרוטוקול, מספר פורט או מונח אחר." :
+    "נמצאו "+hits.length+" תוצאות"+(hits.length>shown.length?" (מוצגות "+shown.length+" הראשונות)":"")+
+    ". לחצו על תוצאה כדי לפתוח את השכבה שלה.";
+  shown.forEach(function(h){
     var li=document.createElement("li"), b=document.createElement("button");
     b.type="button";
-    b.innerHTML="<strong>"+esc(h.name)+"</strong> <span class='tag l"+h.layer+"'>"+LAYER_NAMES[h.layer]+"</span> <span class='muted'>"+esc(h.desc)+"</span>";
+    b.innerHTML="<strong>"+esc(h.e.name)+"</strong> <span class='tag l"+h.e.layer+"'>"+LAYER_NAMES[h.e.layer]+"</span> <span class='muted'>"+esc(h.e.desc)+"</span>";
     b.addEventListener("click",function(){
-      renderLayer(h.layer,false);
-      document.getElementById("pyramid").scrollIntoView({behavior:"smooth"});
+      renderLayer(h.e.layer);
+      scrollToEl(detailEl);
       detailEl.focus({preventScroll:true});
     });
     li.appendChild(b); resEl.appendChild(li);
   });
 }
 qEl.addEventListener("input",doSearch);
-document.getElementById("clearSearch").addEventListener("click",function(){
+clearBtn.addEventListener("click",function(){
   qEl.value=""; doSearch(); qEl.focus();
 });
 
@@ -584,7 +687,7 @@ function simRender(){
     var cell=document.querySelector(".cell[data-side='"+s.side+"'][data-l='"+s.l+"']");
     if(cell) cell.classList.add("active");
   }
-  simBtn.textContent = simIdx===SIM.length-1 ? "סיום — להתחיל שוב" : "הצעד הבא";
+  simBtn.textContent = simIdx===SIM.length-1 ? "סיימנו — התחלה מחדש" : "הצעד הבא";
 }
 simBtn.addEventListener("click",function(){
   simIdx = simIdx>=SIM.length-1 ? 0 : simIdx+1;
@@ -606,7 +709,8 @@ var WALK=[
 var walkIdx=0, walkOl=document.getElementById("walkSteps");
 WALK.forEach(function(s,i){
   var li=document.createElement("li");
-  li.innerHTML="<div class='step-head'><span>צעד "+(i+1)+": "+esc(s.t)+"</span> <span class='tag l"+s.l+"'>"+LAYER_NAMES[s.l]+"</span></div><p>"+esc(s.d)+"</p>";
+  li.innerHTML="<div class='step-head'><button type='button' class='step-jump' aria-label='מעבר לצעד "+(i+1)+": "+esc(s.t)+"'>צעד "+(i+1)+": "+esc(s.t)+"</button> <span class='tag l"+s.l+"'>"+LAYER_NAMES[s.l]+"</span></div><p>"+esc(s.d)+"</p>";
+  li.querySelector(".step-jump").addEventListener("click",function(){ walkIdx=i; walkRender(); });
   walkOl.appendChild(li);
 });
 function walkRender(){
@@ -640,6 +744,9 @@ document.querySelectorAll("[data-scenario]").forEach(function(b){
   b.addEventListener("click",function(){ scenRender(b.dataset.scenario); });
 });
 scenRender("file");
+document.getElementById("printScenarios").innerHTML=Object.keys(SCEN).map(function(k){
+  return "<div class='card' style='margin-top:1rem'><h3 style='margin-top:0'>"+esc(SCEN[k].t)+"</h3><p style='margin-bottom:0'>"+esc(SCEN[k].d)+"</p></div>";
+}).join("");
 
 /* ---------- troubleshooting ---------- */
 var SYM={
@@ -671,13 +778,16 @@ var SYM={
    ["יישום","הגדרות שרת, שם משתמש, תעודה או גרסת תוכנה ישנה. הודעת השגיאה המדויקת היא הרמז הטוב ביותר."]]}
 };
 var symBox=document.getElementById("symptomBox");
-function symRender(k){
+var SYM_LAYER={"גישה לרשת":1,"אינטרנט":2,"תעבורה":3,"יישום":4,"תעבורה ויישום":3};
+function symHTML(k){
   var s=SYM[k];
-  var layerOf={"גישה לרשת":1,"אינטרנט":2,"תעבורה":3,"יישום":4,"תעבורה ויישום":3};
-  symBox.innerHTML="<h3 style='margin-top:0'>"+esc(s.t)+"</h3><ol class='checks'>"+
+  return "<h3 style='margin-top:0'>"+esc(s.t)+"</h3><ol class='checks'>"+
     s.steps.map(function(st){
-      return "<li><span class='tag l"+(layerOf[st[0]]||2)+"'>"+esc(st[0])+"</span> "+esc(st[1])+"</li>";
+      return "<li><span class='tag l"+(SYM_LAYER[st[0]]||2)+"'>"+esc(st[0])+"</span> "+esc(st[1])+"</li>";
     }).join("")+"</ol>";
+}
+function symRender(k){
+  symBox.innerHTML=symHTML(k);
   document.querySelectorAll("[data-symptom]").forEach(function(b){
     b.setAttribute("aria-pressed", b.dataset.symptom===k ? "true":"false");
   });
@@ -686,6 +796,9 @@ document.querySelectorAll("[data-symptom]").forEach(function(b){
   b.addEventListener("click",function(){ symRender(b.dataset.symptom); });
 });
 symRender("noconn");
+document.getElementById("printSymptoms").innerHTML=Object.keys(SYM).map(function(k){
+  return "<div style='margin-top:1.2rem'>"+symHTML(k)+"</div>";
+}).join("");
 
 /* ---------- quiz ---------- */
 var QUIZ=[
