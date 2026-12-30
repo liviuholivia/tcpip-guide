@@ -24,7 +24,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *,*::before,*::after{animation:none!important;transition:none!important} .layer:hover{transform:none} }
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *,*::before,*::after{animation:none!important;transition:none!important} .layer:hover{transform:none!important} }
 :root{--nav-offset:5.5rem}
 button:disabled{opacity:.55;cursor:not-allowed}
 .print-only{display:none!important}
@@ -37,7 +37,7 @@ button,input{font:inherit}
 button{min-height:44px;cursor:pointer}
 .skip{position:absolute;inset-inline-start:1rem;top:-4rem;background:var(--surface);color:var(--ink);padding:.7rem 1.1rem;border-radius:0 0 12px 12px;z-index:50;font-weight:700}
 .skip:focus{top:0}
-.wrap{max-width:1120px;margin:0 auto;padding:0 1rem 3rem}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1rem 3rem;padding-left:max(1rem,env(safe-area-inset-left,0px));padding-right:max(1rem,env(safe-area-inset-right,0px))}
 header.hero{padding:2.2rem 0 1.2rem;text-align:center}
 .credit{font-size:.95rem;color:var(--muted);margin:0 0 .4rem;letter-spacing:.02em}
 h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;margin:.2rem 0 .6rem}
@@ -58,9 +58,11 @@ h3{font-size:1.15rem;margin:1.2rem 0 .4rem}
 /* search */
 .search-box label{font-weight:700;display:block;margin-bottom:.45rem}
 .search-row{display:flex;gap:.6rem;flex-wrap:wrap}
-.search-row input{flex:1 1 260px;min-height:48px;padding:.6rem 1rem;border:2px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--ink);font-size:1.05rem}
+.search-row input{flex:1 1 0;min-width:0;min-height:48px;padding:.6rem 1rem;border:2px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--ink);font-size:1.05rem}
 .search-row button,.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:.6rem 1.3rem;font-weight:700}
 .btn.secondary{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+.search-row button{flex:none}
+.search-row input::placeholder{color:var(--muted);opacity:1}
 #searchStatus{color:var(--muted);margin:.7rem 0 0;min-height:1.6em}
 #searchResults{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.55rem}
 #searchResults button{width:100%;text-align:start;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem;display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:baseline}
@@ -113,11 +115,12 @@ fieldset{min-width:0}
 .pdu li{background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:.35rem .8rem}
 .pdu .arrow{background:none;border:0;color:var(--muted);padding:0}
 .controls{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1rem}
-#simStatus{text-align:center;min-height:3.2em;max-width:760px;margin:.9rem auto 0}
+#simStatus{text-align:center;min-height:4.95em;max-width:760px;margin:.9rem auto 0}
 /* walkthrough */
 .steps{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.6rem}
-.steps li{border:1px solid var(--line);border-radius:14px;background:var(--surface2);padding:.85rem 1rem;opacity:.75}
-.steps li.current{opacity:1;border-color:var(--focus);box-shadow:0 0 0 2px var(--focus)}
+.steps li{border:1px solid var(--line);border-radius:14px;background:var(--surface2);padding:.85rem 1rem}
+.steps li:not(.current) p,.steps li:not(.current) .step-jump{color:var(--muted)}
+.steps li.current{border-color:var(--focus);box-shadow:0 0 0 2px var(--focus)}
 .steps .step-head{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-weight:800}
 .steps .step-jump{background:none;border:0;color:inherit;font:inherit;font-weight:800;text-align:start;padding:.2rem .3rem;border-radius:8px}
 .steps .step-jump:hover{text-decoration:underline;text-underline-offset:3px}
@@ -149,6 +152,11 @@ ol.checks li{margin:.45rem 0}
 footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1.2rem;text-align:center;color:var(--muted)}
 footer .credit{font-size:1rem;color:var(--ink);font-weight:600}
 @media (max-width:720px){
+  /* a wrapped sticky nav would eat a fifth of a phone screen */
+  nav.toc{position:static;padding:.45rem 0}
+  nav.toc ul{gap:.35rem}
+  nav.toc a{padding:.35rem .6rem;font-size:.86rem}
+  #simStatus{min-height:6.6em}
   .detail .grid,.two{grid-template-columns:1fr}
   .enc{grid-template-columns:1fr}
   .enc .mid{transform:rotate(-90deg)}
@@ -167,7 +175,6 @@ footer .credit{font-size:1rem;color:var(--ink);font-weight:600}
   .print-only{display:block!important}
   body{background:#fff;color:#000}
   .card{box-shadow:none}
-  .steps li{opacity:1}
   .layer,.tag,code,.cmd{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   section{margin-top:1.4rem}
   h2,h3{break-after:avoid}
@@ -204,14 +211,14 @@ footer .credit{font-size:1rem;color:var(--ink);font-weight:600}
 </nav>
 
 <main id="main" tabindex="-1">
-<noscript><style>nav.toc,#search,#detail,#walk,#trouble,#quiz,.controls,.toggle-row,.symptoms,#scenarioBox,#symptomBox,#simStatus{display:none!important}</style><p class="noscript-note">פתיחת הסברי השכבות, החיפוש, הסימולציה, האבחון והחידון דורשים JavaScript. הפירמידה, ההשוואה ל־OSI וההשוואה בין TCP ל־UDP זמינות גם בלעדיו.</p></noscript>
+<noscript><style>nav.toc,#search,#detail,#walk,#trouble,#quiz,.controls,.toggle-row,.symptoms,#scenarioBox,#symptomBox,#simStatus{display:none!important}.layer{pointer-events:none}</style><p class="noscript-note">פתיחת הסברי השכבות, החיפוש, הסימולציה, האבחון והחידון דורשים JavaScript. הפירמידה, ההשוואה ל־OSI וההשוואה בין TCP ל־UDP זמינות גם בלעדיו.</p></noscript>
 <section id="search" aria-labelledby="search-h">
   <h2 id="search-h">חיפוש פרוטוקול, פורט או מונח</h2>
   <p class="sub">הקלידו שם בעברית או באנגלית, או מספר פורט — למשל <span dir="ltr">DNS</span>, ‏<span dir="ltr">443</span>, ראוטר או <span dir="ltr">DHCP</span>. לחיצה על תוצאה תפתח את השכבה המתאימה.</p>
   <div class="card search-box">
     <label for="q">חיפוש במדריך</label>
     <div class="search-row">
-      <input id="q" type="search" autocomplete="off" placeholder="לדוגמה: HTTPS, 53, חומת אש, MAC…">
+      <input id="q" type="search" autocomplete="off" placeholder="לדוגמה: DNS, 443, ראוטר…">
       <button type="button" id="clearSearch" class="btn secondary" disabled>ניקוי</button>
     </div>
     <p id="searchStatus" role="status" aria-live="polite"></p>
@@ -245,7 +252,7 @@ footer .credit{font-size:1rem;color:var(--ink);font-weight:600}
     </button>
   </div>
   <p class="flow-note">בשליחה: יישום ← תעבורה ← אינטרנט ← גישה לרשת ← החוצה לכבל או לאוויר. בקבלה הסדר מתהפך, וכל שכבה מסירה את הכותרת שלה ומעבירה הלאה.</p>
-  <article class="card detail" id="detail" aria-live="polite" tabindex="-1"></article>
+  <article class="card detail" id="detail" tabindex="-1"></article>
   <div class="print-only" id="printLayers" aria-hidden="true"></div>
   <div class="card" style="margin-top:1rem">
     <h3 style="margin-top:0">הערה חשובה: 4 שכבות או 5?</h3>
@@ -255,7 +262,7 @@ footer .credit{font-size:1rem;color:var(--ink);font-weight:600}
 
 <section id="encap" aria-labelledby="encap-h">
   <h2 id="encap-h">איך חבילה נשלחת, צעד אחר צעד</h2>
-  <p class="sub">לחצו על "הצעד הבא" ועקבו אחרי הודעה שיורדת בשכבות אצל השולח, עוברת ברשת, ועולה בשכבות אצל המקבל. שימו לב איך שם היחידה משתנה בכל שכבה.</p>
+  <p class="sub">לחצו על "התחל שליחה" ואז על "הצעד הבא", ועקבו אחרי הודעה שיורדת בשכבות אצל השולח, עוברת ברשת, ועולה בשכבות אצל המקבל. שימו לב איך שם היחידה משתנה בכל שכבה.</p>
   <div class="card">
     <ul class="pdu" aria-label="שמות יחידות המידע בכל שכבה">
       <li>יישום: <span dir="ltr">Data</span></li><li class="arrow" aria-hidden="true">←</li>
@@ -285,11 +292,11 @@ footer .credit{font-size:1rem;color:var(--ink);font-weight:600}
         </div>
       </div>
     </div>
-    <p id="simStatus" role="status" aria-live="polite">מוכנים? לחצו על "התחל שליחה".</p>
     <div class="controls">
       <button type="button" class="btn" id="simNext">התחל שליחה</button>
       <button type="button" class="btn secondary" id="simReset" disabled>איפוס</button>
     </div>
+    <p id="simStatus" role="status" aria-live="polite">מוכנים? לחצו על "התחל שליחה".</p>
   </div>
 </section>
 
@@ -301,12 +308,12 @@ footer .credit{font-size:1rem;color:var(--ink);font-weight:600}
       <caption>מיפוי שכבות OSI לשכבות TCP/IP</caption>
       <thead><tr><th scope="col">OSI</th><th scope="col">TCP/IP</th><th scope="col">מה קורה שם</th><th scope="col">דוגמאות</th></tr></thead>
       <tbody>
-        <tr><td data-label="OSI">7 · יישום</td><td data-label="TCP/IP" rowspan="3"><strong>4 · יישום</strong></td><td data-label="מה קורה">שירותים לתוכנות המשתמש</td><td data-label="דוגמאות" dir="ltr">HTTP, DNS, SMTP</td></tr>
-        <tr><td data-label="OSI" data-tcpip="4 · יישום">6 · תצוגה</td><td data-label="מה קורה">קידוד, הצפנה, דחיסה</td><td data-label="דוגמאות" dir="ltr">TLS, JPEG, UTF-8</td></tr>
-        <tr><td data-label="OSI" data-tcpip="4 · יישום">5 · שיחה</td><td data-label="מה קורה">פתיחת וניהול שיחות בין תוכנות</td><td data-label="דוגמאות" dir="ltr">SIP, NetBIOS</td></tr>
-        <tr><td data-label="OSI">4 · תעבורה</td><td data-label="TCP/IP"><strong>3 · תעבורה</strong></td><td data-label="מה קורה">הובלה אמינה או מהירה, פורטים</td><td data-label="דוגמאות" dir="ltr">TCP, UDP</td></tr>
-        <tr><td data-label="OSI">3 · רשת</td><td data-label="TCP/IP"><strong>2 · אינטרנט</strong></td><td data-label="מה קורה">כתובות לוגיות וניתוב בין רשתות</td><td data-label="דוגמאות" dir="ltr">IP, ICMP, OSPF</td></tr>
-        <tr><td data-label="OSI">2 · קו נתונים</td><td data-label="TCP/IP" rowspan="2"><strong>1 · גישה לרשת</strong></td><td data-label="מה קורה">מסגרות וכתובות MAC ברשת המקומית</td><td data-label="דוגמאות" dir="ltr">Ethernet, Wi-Fi, ARP</td></tr>
+        <tr><td data-label="OSI">7 · יישום</td><td data-label="TCP/IP" rowspan="3"><strong>4 · יישום</strong></td><td data-label="מה קורה">שירותים לתוכנות המשתמש</td><td data-label="דוגמאות">HTTP, DNS, SMTP</td></tr>
+        <tr><td data-label="OSI" data-tcpip="4 · יישום">6 · תצוגה</td><td data-label="מה קורה">קידוד, הצפנה, דחיסה</td><td data-label="דוגמאות">TLS, JPEG, UTF-8</td></tr>
+        <tr><td data-label="OSI" data-tcpip="4 · יישום">5 · שיחה</td><td data-label="מה קורה">פתיחת וניהול שיחות בין תוכנות</td><td data-label="דוגמאות">SIP, NetBIOS</td></tr>
+        <tr><td data-label="OSI">4 · תעבורה</td><td data-label="TCP/IP"><strong>3 · תעבורה</strong></td><td data-label="מה קורה">הובלה אמינה או מהירה, פורטים</td><td data-label="דוגמאות">TCP, UDP</td></tr>
+        <tr><td data-label="OSI">3 · רשת</td><td data-label="TCP/IP"><strong>2 · אינטרנט</strong></td><td data-label="מה קורה">כתובות לוגיות וניתוב בין רשתות</td><td data-label="דוגמאות">IP, ICMP, OSPF</td></tr>
+        <tr><td data-label="OSI">2 · קו נתונים</td><td data-label="TCP/IP" rowspan="2"><strong>1 · גישה לרשת</strong></td><td data-label="מה קורה">מסגרות וכתובות MAC ברשת המקומית</td><td data-label="דוגמאות">Ethernet, Wi-Fi, ARP</td></tr>
         <tr><td data-label="OSI" data-tcpip="1 · גישה לרשת">1 · פיזית</td><td data-label="מה קורה">אותות חשמליים, אור או רדיו על המדיום</td><td data-label="דוגמאות">כבל נחושת, סיב, גלי רדיו</td></tr>
       </tbody>
     </table>
@@ -358,7 +365,7 @@ footer .credit{font-size:1rem;color:var(--ink);font-weight:600}
   <div class="card" style="margin-top:1rem">
     <table class="port-table">
       <caption>השוואה מלאה בין TCP ל־UDP</caption>
-      <thead><tr><th scope="col">מאפיין</th><th scope="col" dir="ltr">TCP</th><th scope="col" dir="ltr">UDP</th></tr></thead>
+      <thead><tr><th scope="col">מאפיין</th><th scope="col">TCP</th><th scope="col">UDP</th></tr></thead>
       <tbody>
         <tr><td data-label="מאפיין">חיבור</td><td data-label="TCP">נפתח בלחיצת יד משולשת: <span dir="ltr">SYN → SYN-ACK → ACK</span></td><td data-label="UDP">אין חיבור, שולחים מיד</td></tr>
         <tr><td data-label="מאפיין">אמינות</td><td data-label="TCP">אישורי קבלה (ACK), שידור חוזר של מה שאבד</td><td data-label="UDP">אין אישורים, חבילה שאבדה — אבדה</td></tr>
@@ -424,7 +431,7 @@ var LAYERS = {
           ["LDAP / LDAPS","ספרייה ארגונית: משתמשים והרשאות","389 / 636 TCP"],
           ["SNMP","ניטור וניהול ציוד רשת","161/162 UDP"],
           ["NTP","סנכרון שעונים ברשת","123 UDP"],
-          ["SIP + RTP","הקמת שיחות VoIP והזרמת הקול עצמו","5060 + פורטים דינמיים UDP"]],
+          ["SIP + RTP","הקמת שיחות VoIP והזרמת הקול עצמו","5060 UDP/TCP · RTP פורטים דינמיים UDP"]],
   equipment:["דפדפן, תוכנת דואר, אפליקציות — צד הלקוח","שרתי Web, DNS, דואר וקבצים","חומת אש יישומית (WAF) ופרוקסי שמבינים תוכן HTTP","מאזן עומסים שכבה 7 (במינוח OSI) שמנתב לפי כתובת URL או כותרות"],
   example:"פותחים אתר: הדפדפן שואל DNS מה הכתובת, פותח חיבור מוצפן לשרת, ושולח בקשת HTTP GET. כל זה שכבת יישום — השכבות מתחת רק מובילות את ההודעות.",
   faults:["DNS לא מתרגם: האתר קיים, אבל השם לא הופך לכתובת — נראה כמו 'אין אינטרנט' למרות שהחיבור תקין.",
@@ -432,7 +439,7 @@ var LAYERS = {
           "שגיאות HTTP: ‏404 לא נמצא, 500 תקלת שרת, 403 אין הרשאה — החיבור עובד, היישום מסרב.",
           "הגדרות פרוקסי שגויות במחשב מפנות את כל הגלישה לשרת שלא קיים.",
           "שעון מחשב לא מסונכרן שובר אימות Kerberos ותעודות."],
-  cmds:[["nslookup example.com","בדיקת תרגום DNS"],["curl -I https://example.com","כותרות תשובת HTTP בלי להוריד את העמוד"],["Test-NetConnection example.com -Port 443","בדיקת הגעה לפורט HTTPS (PowerShell)"],["openssl s_client -connect example.com:443","בדיקת תעודת TLS"]]
+  cmds:[["nslookup example.com","בדיקת תרגום DNS"],["curl -I https://example.com","כותרות תשובת HTTP בלי להוריד את העמוד"],["Test-NetConnection example.com -Port 443","בדיקת הגעה לפורט HTTPS (PowerShell)"],["openssl s_client -connect example.com:443 -servername example.com","בדיקת תעודת TLS"]]
 },
 3:{
   color:"var(--l3)", title:"שכבה 3 · שכבת התעבורה", en:"Transport Layer",
@@ -463,8 +470,8 @@ var LAYERS = {
   protos:[["IPv4 / IPv6","הכתובת והחבילה עצמה","—"],
           ["ICMP / ICMPv6","הודעות בקרה ושגיאה: ping, יעד לא נגיש, TTL פג","—"],
           ["IGMP / MLD","ניהול קבוצות Multicast, למשל שידורי IPTV","—"],
-          ["IPsec (AH/ESP)","הצפנה ואימות ברמת החבילה — בסיס ל־VPN רבים","AH 51 · ESP 50 · IKE UDP 500/4500"],
-          ["OSPF / BGP / EIGRP","פרוטוקולי ניתוב שמפיצים מידע על דרכים בין ראוטרים","BGP 179 TCP · OSPF IP 89"]],
+          ["IPsec (AH/ESP)","הצפנה ואימות ברמת החבילה — בסיס ל־VPN רבים","IKE UDP 500/4500 · ESP/AH: IP 50/51"],
+          ["OSPF / BGP / EIGRP","פרוטוקולי ניתוב שמפיצים מידע על דרכים בין ראוטרים","BGP TCP 179 · OSPF/EIGRP: IP 89/88"]],
   equipment:["ראוטר — מנתב חבילות בין רשתות","מתג שכבה 3 שגם מנתב בין VLAN־ים","חומת אש שמסננת לפי כתובות ורשתות","שער ברירת מחדל (Gateway) — הדלת של הרשת המקומית החוצה"],
   example:"חבילה מהמחשב בבית לאתר בחו״ל עוברת בראוטר הביתי, ברשת הספק, בכמה ראוטרי ליבה ועד לשרת — בכל תחנה הכתובת המקומית מתחלפת, אבל כתובת ה־IP של היעד נשארת אותה כתובת כל הדרך.",
   faults:["שער ברירת מחדל שגוי או חסר: הרשת המקומית עובדת, האינטרנט לא.",
@@ -508,7 +515,10 @@ function scrollToEl(el){
 /* keep anchored headings clear of the sticky nav, whatever height it wraps to */
 function syncNavOffset(){
   var nav=document.querySelector("nav.toc");
-  if(nav) document.documentElement.style.setProperty("--nav-offset",(nav.offsetHeight+14)+"px");
+  if(!nav) return;
+  /* on phones the nav is not sticky, so anchors need almost no offset */
+  var sticky=window.matchMedia("(min-width: 721px)").matches;
+  document.documentElement.style.setProperty("--nav-offset",(sticky?nav.offsetHeight+14:14)+"px");
 }
 window.addEventListener("resize",syncNavOffset);
 syncNavOffset();
@@ -563,6 +573,32 @@ document.getElementById("printLayers").innerHTML=[4,3,2,1].map(function(n){
 /* ---------- search ---------- */
 var INDEX = [];
 var LAYER_NAMES = {4:"שכבת היישום",3:"שכבת התעבורה",2:"שכבת האינטרנט",1:"שכבת הגישה לרשת"};
+/* extra search words per protocol: Hebrew synonyms and English terms
+   that do not appear in the name or description */
+var PROTO_KEYS={
+ "HTTP / HTTPS":"אתר website web browser דפדפן",
+ "DNS":"שם מתחם domain",
+ "DHCP":"כתובת אוטומטית",
+ "SMTP":"מייל email mail",
+ "IMAP / POP3":"מייל email mail",
+ "SSH / SFTP":"טרמינל terminal remote",
+ "FTP":"קבצים files",
+ "SMB":"שיתוף קבצים",
+ "RDP":"שולחן עבודה מרוחק remote desktop",
+ "LDAP / LDAPS":"active directory",
+ "SNMP":"ניטור monitoring",
+ "NTP":"שעון זמן time",
+ "SIP + RTP":"שיחה קולית voice voip",
+ "TCP":"אמין reliable",
+ "QUIC":"http3",
+ "OSPF / BGP / EIGRP":"ניתוב routing",
+ "Ethernet (802.3)":"כבל קווי wired lan",
+ "Wi-Fi (802.11)":"ווייפיי וייפיי אלחוטי wireless",
+ "ARP / NDP":"mac",
+ "VLAN (802.1Q) · STP · LACP":"virtual lan",
+ "GPON / DSL / DOCSIS":"סיב fiber ont טלפון",
+ "PPP / PPPoE":"חיוג"
+};
 /* top layer first, so equal-ranked results read in pyramid order
    (Object.keys would sort the numeric layer keys 1,2,3,4) */
 [4,3,2,1].forEach(function(n){
@@ -571,36 +607,39 @@ var LAYER_NAMES = {4:"שכבת היישום",3:"שכבת התעבורה",2:"שכ
      appear inside "איך זה עובד" / faults / commands are still findable */
   var full=[L.title,L.en,L.role,L.example]
     .concat(L.how,L.equipment,L.faults)
-    .concat(L.protos.map(function(p){return p.join(" ");}))
+    .concat(L.protos.map(function(p){return p.join(" ")+" "+(PROTO_KEYS[p[0]]||"");}))
     .concat(L.cmds.map(function(c){return c.join(" ");}))
     .join(" ");
   INDEX.push({name:LAYER_NAMES[n]+" ("+n+")", layer:+n, desc:L.role.split(".")[0]+".",
               keys:L.en+" שכבה "+n, full:full});
   L.protos.forEach(function(p){
-    INDEX.push({name:p[0], layer:+n, desc:p[1]+" · פורט: "+p[2], keys:p[0]+" "+p[2], port:p[2]});
+    INDEX.push({name:p[0], layer:+n, desc:p[1]+" · פורט: "+p[2], keys:p[0]+" "+p[2]+" "+(PROTO_KEYS[p[0]]||""), port:p[2]});
   });
   L.equipment.forEach(function(e){
     var nm=e.split("—")[0].split(" (")[0].split(",")[0].trim();
+    if(e.indexOf("NAT/PAT")===0) nm="NAT/PAT";
+    else if(e.indexOf("מתג שכבה 3")===0) nm="מתג שכבה 3";
+    else if(e.indexOf("חומת אש שמסננת")===0) nm="חומת אש";
     INDEX.push({name:nm, layer:+n, desc:(nm===e?"ציוד ותוכנה בשכבה":e), keys:e});
   });
 });
 [["חומת אש Firewall",3,"מסננת תעבורה לפי כתובות, פורטים ומצב חיבור"],
  ["ראוטר Router נתב",2,"מנתב חבילות IP בין רשתות לפי טבלת ניתוב"],
  ["מתג Switch סוויץ'",1,"מעביר מסגרות בתוך הרשת המקומית לפי כתובת MAC"],
- ["כתובת MAC",1,"כתובת פיזית של כרטיס הרשת, 48 ביטים"],
- ["כתובת IP",2,"כתובת לוגית של מכשיר ברשת, IPv4 או IPv6"],
- ["NAT תרגום כתובות",2,"הראוטר מתרגם כתובות פרטיות לכתובת ציבורית אחת"],
+ ["כתובת MAC",1,"כתובת פיזית של כרטיס הרשת, 48 ביטים","mac address"],
+ ["כתובת IP",2,"כתובת לוגית של מכשיר ברשת, IPv4 או IPv6","ip address"],
+ ["NAT תרגום כתובות",2,"הראוטר מתרגם כתובות פרטיות לכתובת ציבורית אחת","pat"],
  ["שער ברירת מחדל Gateway",2,"הכתובת שאליה שולחים חבילות מחוץ לרשת המקומית"],
  ["פורט Port",3,"מספר שמזהה תוכנה בתוך מחשב, 0–65535"],
- ["לחיצת יד משולשת Three-Way Handshake",3,"פתיחת חיבור TCP: ‏SYN, ‏SYN-ACK, ‏ACK"],
- ["TLS הצפנה",4,"הצפנת התוכן בין היישום לתעבורה, הבסיס ל־HTTPS"],
- ["VPN רשת פרטית וירטואלית",2,"מנהרה מוצפנת מעל רשת ציבורית, לרוב IPsec או WireGuard"],
- ["MTU",1,"הגודל המרבי של חבילת IP שאפשר להעביר על הקישור בלי פיצול, בדרך כלל 1500 בייטים ב־Ethernet"],
- ["VLAN",1,"חלוקת מתג אחד לכמה רשתות מקומיות נפרדות"],
- ["Ping",2,"בדיקת הגעה ברמת IP בעזרת ICMP Echo"],
+ ["לחיצת יד משולשת Three-Way Handshake",3,"פתיחת חיבור TCP: ‏SYN, ‏SYN-ACK, ‏ACK","syn ack"],
+ ["TLS הצפנה",4,"הצפנת התוכן בין היישום לתעבורה, הבסיס ל־HTTPS","encryption ssl https"],
+ ["VPN רשת פרטית וירטואלית",2,"מנהרה מוצפנת מעל רשת ציבורית, לרוב IPsec או WireGuard (UDP 51820)","virtual private network wireguard"],
+ ["MTU",1,"הגודל המרבי של חבילת IP שאפשר להעביר על הקישור בלי פיצול, בדרך כלל 1500 בייטים ב־Ethernet","maximum transmission unit"],
+ ["VLAN",1,"חלוקת מתג אחד לכמה רשתות מקומיות נפרדות","virtual lan"],
+ ["Ping",2,"בדיקת הגעה ברמת IP בעזרת ICMP Echo","icmp echo"],
  ["169.254 APIPA",2,"כתובת אוטומטית שמחשב נותן לעצמו כשלא הגיע לשרת DHCP"],
- ["ipconfig /flushdns",4,"ניקוי מטמון ה־DNS במחשב Windows"]
-].forEach(function(x){ INDEX.push({name:x[0], layer:x[1], desc:x[2], keys:x[0]}); });
+ ["ipconfig /flushdns",4,"ניקוי מטמון ה־DNS במחשב Windows","dns cache"]
+].forEach(function(x){ INDEX.push({name:x[0], layer:x[1], desc:x[2], keys:x[0]+" "+(x[3]||"")}); });
 
 /* normalize Hebrew/English so wifi finds Wi-Fi, סוויץ finds סוויץ',
    final letters match regular ones, and maqaf/hyphen/slash all separate */
@@ -622,8 +661,23 @@ INDEX.forEach(function(e){
 function tokenHit(tok, hay){
   /* a bare number is a port: match it whole, so 80 does not match 802.11 */
   if(/^\d+$/.test(tok)) return (" "+hay+" ").indexOf(" "+tok+" ")>-1;
-  /* very short tokens (ip, wi, fi) must start a word, not hide inside one */
-  if(tok.length<3) return hay.split(" ").some(function(w){ return w.indexOf(tok)===0; });
+  /* very short tokens (ip, wi, fi) must start a short word, not hide inside
+     a long one — wi must not match Windows, nor fi match Filtered */
+  if(tok.length<3) return hay.split(" ").some(function(w){
+    return w.indexOf(tok)===0 && w.length<=tok.length+2;
+  });
+  /* Latin tokens must start a word, follow a digit (ghz in 6ghz), or span
+     two words (wifi spans wi+fi) — otherwise cat matches Application.
+     Hebrew tokens match anywhere, since prefixes attach to the word. */
+  if(/^[a-z0-9]+$/.test(tok)){
+    var words=hay.split(" ");
+    return words.some(function(w,i){
+      if(w.indexOf(tok)===0) return true;
+      if(w.length>tok.length && w.slice(-tok.length)===tok &&
+         /^\d+$/.test(w.slice(0,w.length-tok.length))) return true;
+      return i+1<words.length && (w+words[i+1]).indexOf(tok)===0;
+    });
+  }
   if(hay.indexOf(tok)>-1) return true;
   return hay.replace(/ /g,"").indexOf(tok)>-1;
 }
@@ -635,7 +689,7 @@ var qEl=document.getElementById("q"), resEl=document.getElementById("searchResul
     stEl=document.getElementById("searchStatus"), clearBtn=document.getElementById("clearSearch");
 function doSearch(){
   var raw=qEl.value.trim(), q=norm(raw);
-  clearBtn.disabled=!raw;
+  clearBtn.disabled=!qEl.value;
   resEl.innerHTML="";
   if(!q){ stEl.textContent=""; return; }
   var tokens=q.split(" ");
@@ -666,12 +720,13 @@ function doSearch(){
   var shown=hits.slice(0,14);
   stEl.textContent = !hits.length ?
     "לא נמצאה תוצאה עבור \""+raw+"\". נסו שם פרוטוקול, מספר פורט או מונח אחר." :
+    hits.length===1 ? "נמצאה תוצאה אחת. לחצו עליה כדי לפתוח את השכבה שלה." :
     "נמצאו "+hits.length+" תוצאות"+(hits.length>shown.length?" (מוצגות "+shown.length+" הראשונות)":"")+
     ". לחצו על תוצאה כדי לפתוח את השכבה שלה.";
   shown.forEach(function(h){
     var li=document.createElement("li"), b=document.createElement("button");
     b.type="button";
-    b.innerHTML="<strong>"+esc(h.e.name)+"</strong> <span class='tag l"+h.e.layer+"'>"+LAYER_NAMES[h.e.layer]+"</span> <span class='muted'>"+esc(h.e.desc)+"</span>";
+    b.innerHTML="<strong><bdi>"+esc(h.e.name)+"</bdi></strong> <span class='tag l"+h.e.layer+"'>"+LAYER_NAMES[h.e.layer]+"</span> <span class='muted'>"+esc(h.e.desc)+"</span>";
     b.addEventListener("click",function(){
       renderLayer(h.e.layer);
       scrollToEl(detailEl);
@@ -681,6 +736,14 @@ function doSearch(){
   });
 }
 qEl.addEventListener("input",doSearch);
+qEl.addEventListener("keydown",function(e){
+  if(e.key==="Enter"){
+    var first=resEl.querySelector("button");
+    if(first) first.click();
+  }else if(e.key==="Escape" && qEl.value){
+    qEl.value=""; doSearch();
+  }
+});
 clearBtn.addEventListener("click",function(){
   qEl.value=""; doSearch(); qEl.focus();
 });
@@ -779,7 +842,7 @@ var SYM={
  limited:{t:"\"מחובר, ללא אינטרנט\" — הקישור קיים, הדרך החוצה לא",steps:[
    ["גישה לרשת","החיבור לראוטר קיים (אחרת לא היה 'מחובר'). בדקו עוצמת Wi-Fi או החליפו לכבל לבדיקה."],
    ["אינטרנט","ping לשער ברירת המחדל, ואז ping ל־8.8.8.8: הראשון בודק את הרשת הביתית, השני את היציאה לאינטרנט."],
-   ["אינטרנט","אם ה־ping החוצה נכשל — הראוטר עצמו לא מחובר לספק: בדקו נורות DSL/סיב, ואתחלו מודם וראוטר בסדר."],
+   ["אינטרנט","אם ה־ping החוצה נכשל — הראוטר עצמו לא מחובר לספק: בדקו נורות DSL/סיב, נתקו מהחשמל, חברו קודם את המודם/ONT, המתינו שיסתנכרן, ורק אז את הראוטר."],
    ["יישום","אם ping לכתובת עובד אבל אתרים לא נפתחים — זו כבר בעיית DNS, ראו הסימפטום הבא."]]},
  dns:{t:"אתרים לא נפתחים בשם, אבל כתובת IP עובדת — DNS",steps:[
    ["אינטרנט","ודאו שהבסיס תקין: ping 8.8.8.8 עונה. אם כן, החיבור עצמו בסדר."],
@@ -846,8 +909,11 @@ QUIZ.forEach(function(item,qi){
     var done=Object.keys(answered).length,
         score=Object.keys(answered).filter(function(k){return answered[k];}).length;
     document.getElementById("quizScore").textContent =
-      done===QUIZ.length ? "סיימתם: "+score+" מתוך "+QUIZ.length+" תשובות נכונות." :
-      "עניתם על "+done+" מתוך "+QUIZ.length+" שאלות, "+score+" נכונות עד כה.";
+      done===QUIZ.length ?
+        (score===1 ? "סיימתם: תשובה אחת נכונה מתוך "+QUIZ.length+"." :
+                     "סיימתם: "+score+" מתוך "+QUIZ.length+" תשובות נכונות.") :
+        "עניתם על "+done+" מתוך "+QUIZ.length+" שאלות, "+
+        (score===1 ? "תשובה אחת נכונה עד כה." : score+" נכונות עד כה.");
   });
 });
 </script>
