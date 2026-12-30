@@ -3,24 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="מדריך אינטראקטיבי בעברית למודל TCP/IP: ארבע שכבות בפירמידה, פרוטוקולים, פורטים, ציוד, תקלות, השוואה ל־OSI, TCP מול UDP ודוגמת גלישה צעד אחר צעד.">
 <link rel="icon" href="data:,">
 <title>מודל TCP/IP — מדריך אינטראקטיבי</title>
 <style>
 :root{
-  --bg:#eef2f7; --surface:#ffffff; --surface2:#f4f7fb; --ink:#14202e; --muted:#43566b;
-  --line:#c3d0de; --accent:#075985; --accent-ink:#ffffff; --focus:#b45309;
+  color-scheme:dark;
+  --bg:#050d18; --surface:#0c1a2d; --surface2:#0a1626; --ink:#eef5fc; --muted:#b9cbdd;
+  --line:#27435f; --accent:#2dd4bf; --accent-ink:#04211d; --focus:#fbbf24;
   --l4:#6d28d9; --l4b:#4c1d95; --l3:#0369a1; --l3b:#0c4a6e; --l2:#0f766e; --l2b:#134e4a; --l1:#b45309; --l1b:#78350f;
-  --ok:#166534; --bad:#b91c1c; --chip:#e8eff7; --code-bg:#0f2233; --code-ink:#e8f4ff;
-  --shadow:0 10px 30px rgba(15,45,75,.14);
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0a1420; --surface:#12202f; --surface2:#0e1a28; --ink:#eef5fc; --muted:#b9cbdd;
-    --line:#33506c; --accent:#38bdf8; --accent-ink:#082f49; --focus:#fbbf24;
-    --chip:#1b3049; --ok:#4ade80; --bad:#fca5a5; --shadow:0 10px 30px rgba(0,0,0,.45);
-  }
+  --ok:#4ade80; --bad:#fca5a5; --chip:#132a44; --code-bg:#071526; --code-ink:#a7f3ea;
+  --shadow:0 10px 30px rgba(0,0,0,.5);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -29,7 +23,7 @@ html{scroll-behavior:smooth}
 button:disabled{opacity:.55;cursor:not-allowed}
 .print-only{display:none!important}
 .noscript-note{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;font-weight:600}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;line-height:1.65;
+body{margin:0;background:radial-gradient(1100px 520px at 50% -120px,rgba(45,212,191,.14),transparent 65%),radial-gradient(900px 600px at 85% 30%,rgba(56,189,248,.08),transparent 60%),var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;line-height:1.65;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
 a{color:var(--accent);text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
