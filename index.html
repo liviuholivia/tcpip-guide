@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="מדריך אינטראקטיבי בעברית למודל TCP/IP: ארבע שכבות בפירמידה, פרוטוקולים, פורטים, ציוד, תקלות, השוואה ל-OSI, TCP מול UDP ודוגמת גלישה צעד אחר צעד.">
+<meta name="description" content="מדריך אינטראקטיבי בעברית למודל TCP/IP: ארבע שכבות בפירמידה, פרוטוקולים, פורטים, ציוד, תקלות, השוואה ל־OSI, TCP מול UDP ודוגמת גלישה צעד אחר צעד.">
 <link rel="icon" href="data:,">
 <title>מודל TCP/IP — מדריך אינטראקטיבי</title>
 <style>
@@ -171,7 +171,7 @@ footer .credit{font-size:1rem;color:var(--ink);font-weight:600}
 }
 @media print{
   :root{--bg:#fff;--surface:#fff;--surface2:#fff;--ink:#000;--muted:#222;--line:#888;--accent:#075985;--accent-ink:#fff;--chip:#eee;--ok:#14532d;--bad:#991b1b;--shadow:none}
-  nav.toc,.controls,.toggle-row,.symptoms,#search,.skip,.progress,#detail,#scenarioBox,#symptomBox{display:none!important}
+  nav.toc,.controls,.toggle-row,.symptoms,#search,.skip,.progress,#detail,#scenarioBox,#symptomBox,#simStatus,#walkStatus{display:none!important}
   .print-only{display:block!important}
   body{background:#fff;color:#000}
   .card{box-shadow:none}
@@ -214,7 +214,7 @@ footer .credit{font-size:1rem;color:var(--ink);font-weight:600}
 <noscript><style>nav.toc,#search,#detail,#walk,#trouble,#quiz,.controls,.toggle-row,.symptoms,#scenarioBox,#symptomBox,#simStatus{display:none!important}.layer{pointer-events:none}</style><p class="noscript-note">פתיחת הסברי השכבות, החיפוש, הסימולציה, האבחון והחידון דורשים JavaScript. הפירמידה, ההשוואה ל־OSI וההשוואה בין TCP ל־UDP זמינות גם בלעדיו.</p></noscript>
 <section id="search" aria-labelledby="search-h">
   <h2 id="search-h">חיפוש פרוטוקול, פורט או מונח</h2>
-  <p class="sub">הקלידו שם בעברית או באנגלית, או מספר פורט — למשל <span dir="ltr">DNS</span>, ‏<span dir="ltr">443</span>, ראוטר או <span dir="ltr">DHCP</span>. לחיצה על תוצאה תפתח את השכבה המתאימה.</p>
+  <p class="sub">הקלידו שם בעברית או באנגלית, או מספר פורט — למשל <span dir="ltr">DNS</span>, ‏<span dir="ltr">443</span>, ראוטר או <span dir="ltr">DHCP</span>. לחיצה על תוצאה תפתח את השכבה או החלק המתאים במדריך.</p>
   <div class="card search-box">
     <label for="q">חיפוש במדריך</label>
     <div class="search-row">
@@ -226,7 +226,7 @@ footer .credit{font-size:1rem;color:var(--ink);font-weight:600}
   </div>
 </section>
 
-<section id="pyramid" aria-labelledby="pyramid-h">
+<section id="pyramid" tabindex="-1" aria-labelledby="pyramid-h">
   <h2 id="pyramid-h">הפירמידה: ארבע שכבות</h2>
   <p class="sub">בשליחה המידע יורד מהשכבה העליונה לתחתונה, וכל שכבה עוטפת אותו בכותרת משלה (אנקפסולציה). בקבלה קורה ההפך. לחצו על שכבה כדי לראות את ההסבר המלא שלה מתחת לפירמידה.</p>
   <div class="pyramid" role="group" aria-label="שכבות מודל TCP/IP, מלמעלה למטה">
@@ -260,7 +260,7 @@ footer .credit{font-size:1rem;color:var(--ink);font-weight:600}
   </div>
 </section>
 
-<section id="encap" aria-labelledby="encap-h">
+<section id="encap" tabindex="-1" aria-labelledby="encap-h">
   <h2 id="encap-h">איך חבילה נשלחת, צעד אחר צעד</h2>
   <p class="sub">לחצו על "התחל שליחה" ואז על "הצעד הבא", ועקבו אחרי הודעה שיורדת בשכבות אצל השולח, עוברת ברשת, ועולה בשכבות אצל המקבל. שימו לב איך שם היחידה משתנה בכל שכבה.</p>
   <div class="card">
@@ -300,7 +300,7 @@ footer .credit{font-size:1rem;color:var(--ink);font-weight:600}
   </div>
 </section>
 
-<section id="osi" aria-labelledby="osi-h">
+<section id="osi" tabindex="-1" aria-labelledby="osi-h">
   <h2 id="osi-h">השוואה למודל OSI</h2>
   <p class="sub">OSI הוא מודל תיאורטי של שבע שכבות, מצוין ללימוד ולאבחון תקלות. TCP/IP הוא המודל המעשי שעליו בנוי האינטרנט. בפועל מדברים בשני המודלים במקביל: "תקלה בשכבה 2" או "בעיית שכבה 7" הן שפה יומיומית של אנשי רשת, גם כשהציוד עובד ב־TCP/IP.</p>
   <div class="card">
@@ -352,7 +352,7 @@ footer .credit{font-size:1rem;color:var(--ink);font-weight:600}
   </div>
 </section>
 
-<section id="tcpudp" aria-labelledby="tcpudp-h">
+<section id="tcpudp" tabindex="-1" aria-labelledby="tcpudp-h">
   <h2 id="tcpudp-h">TCP מול UDP — שני אופיים בשכבת התעבורה</h2>
   <p class="sub">שכבת התעבורה מציעה שני שירותים הפוכים: TCP מבטיח שכל בייט יגיע, בסדר הנכון; UDP שולח ושוכח, בלי הבטחות אבל בלי עיכובים. הבחירה תלויה בשאלה אחת: מה כואב יותר — אובדן מידע, או איחור?</p>
   <div class="toggle-row" role="group" aria-label="בחירת תרחיש להמחשה">
@@ -380,7 +380,7 @@ footer .credit{font-size:1rem;color:var(--ink);font-weight:600}
   </div>
 </section>
 
-<section id="trouble" aria-labelledby="trouble-h">
+<section id="trouble" tabindex="-1" aria-labelledby="trouble-h">
   <h2 id="trouble-h">אבחון תקלות לפי שכבות</h2>
   <p class="sub">השיטה המקצועית: מתחילים מלמטה ועולים. אין טעם לבדוק DNS כשהכבל מנותק. בחרו סימפטום וקבלו סדר בדיקות מהשכבה התחתונה לעליונה.</p>
   <div class="card">
@@ -396,7 +396,7 @@ footer .credit{font-size:1rem;color:var(--ink);font-weight:600}
   </div>
 </section>
 
-<section id="quiz" aria-labelledby="quiz-h">
+<section id="quiz" tabindex="-1" aria-labelledby="quiz-h">
   <h2 id="quiz-h">חידון קצר: בדקו את עצמכם</h2>
   <p class="sub">חמש שאלות, משוב מיידי לכל תשובה.</p>
   <div id="quizBox"></div>
@@ -479,7 +479,7 @@ var LAYERS = {
           "כתובת IP כפולה: שני מכשירים עם אותה כתובת מפילים זה את זה לסירוגין.",
           "אין נתיב חזרה: החבילה מגיעה, התשובה לא יודעת לחזור — נראה כמו חיבור חד־כיווני.",
           "חסימת ICMP גורמת ל־'חור שחור' של MTU: אתרים מסוימים נטענים חלקית או נתקעים."],
-  cmds:[["ipconfig /all","כתובת, מסכה, שער ו־DNS ב־Windows"],["ip a","כתובות IP של הממשקים ב־Linux"],["ip route","טבלת הניתוב ב־Linux"],["ping 8.8.8.8","האם יש הגעה ברמת IP, בלי תלות ב־DNS"],["tracert example.com","המסלול קפיצה אחר קפיצה עד היעד"]]
+  cmds:[["ipconfig /all","כתובת, מסכה, שער ו־DNS ב־Windows"],["ip a","כתובות IP של הממשקים ב־Linux"],["ip route","טבלת הניתוב ב־Linux"],["ping 8.8.8.8","האם יש הגעה ברמת IP, בלי תלות ב־DNS"],["tracert example.com","המסלול קפיצה אחר קפיצה עד היעד (Windows)"]]
 },
 1:{
   color:"var(--l1)", title:"שכבה 1 · שכבת הגישה לרשת", en:"Network Access / Link Layer",
@@ -573,6 +573,7 @@ document.getElementById("printLayers").innerHTML=[4,3,2,1].map(function(n){
 /* ---------- search ---------- */
 var INDEX = [];
 var LAYER_NAMES = {4:"שכבת היישום",3:"שכבת התעבורה",2:"שכבת האינטרנט",1:"שכבת הגישה לרשת"};
+var LAYER_KEYS = {4:"אפליקציה יישומים שירותים",3:"הובלה",2:"ניתוב",1:"פיזית קו נתונים"};
 /* extra search words per protocol: Hebrew synonyms and English terms
    that do not appear in the name or description */
 var PROTO_KEYS={
@@ -582,14 +583,15 @@ var PROTO_KEYS={
  "SMTP":"מייל email mail",
  "IMAP / POP3":"מייל email mail",
  "SSH / SFTP":"טרמינל terminal remote",
- "FTP":"קבצים files",
- "SMB":"שיתוף קבצים",
+ "FTP":"קבצים files קובץ",
+ "SMB":"שיתוף קבצים מדפסת",
  "RDP":"שולחן עבודה מרוחק remote desktop",
  "LDAP / LDAPS":"active directory",
  "SNMP":"ניטור monitoring",
  "NTP":"שעון זמן time",
- "SIP + RTP":"שיחה קולית voice voip",
- "TCP":"אמין reliable",
+ "SIP + RTP":"שיחה שיחת קולית voice voip",
+ "TCP":"אמין reliable הורדה הורדת קובץ",
+ "UDP":"משחק משחקים גיימינג וידאו שיחת סטרימינג פריים",
  "QUIC":"http3",
  "OSPF / BGP / EIGRP":"ניתוב routing",
  "Ethernet (802.3)":"כבל קווי wired lan",
@@ -611,7 +613,7 @@ var PROTO_KEYS={
     .concat(L.cmds.map(function(c){return c.join(" ");}))
     .join(" ");
   INDEX.push({name:LAYER_NAMES[n]+" ("+n+")", layer:+n, desc:L.role.split(".")[0]+".",
-              keys:L.en+" שכבה "+n, full:full});
+              keys:L.en+" שכבה "+n+" layer "+n+" l"+n+" "+LAYER_KEYS[n], full:full});
   L.protos.forEach(function(p){
     INDEX.push({name:p[0], layer:+n, desc:p[1]+" · פורט: "+p[2], keys:p[0]+" "+p[2]+" "+(PROTO_KEYS[p[0]]||""), port:p[2]});
   });
@@ -623,7 +625,7 @@ var PROTO_KEYS={
     INDEX.push({name:nm, layer:+n, desc:(nm===e?"ציוד ותוכנה בשכבה":e), keys:e});
   });
 });
-[["חומת אש Firewall",3,"מסננת תעבורה לפי כתובות, פורטים ומצב חיבור"],
+[["חומת אש Firewall",3,"מסננת תעבורה לפי כתובות, פורטים ומצב חיבור","פיירוול"],
  ["ראוטר Router נתב",2,"מנתב חבילות IP בין רשתות לפי טבלת ניתוב"],
  ["מתג Switch סוויץ'",1,"מעביר מסגרות בתוך הרשת המקומית לפי כתובת MAC"],
  ["כתובת MAC",1,"כתובת פיזית של כרטיס הרשת, 48 ביטים","mac address"],
@@ -638,8 +640,22 @@ var PROTO_KEYS={
  ["VLAN",1,"חלוקת מתג אחד לכמה רשתות מקומיות נפרדות","virtual lan"],
  ["Ping",2,"בדיקת הגעה ברמת IP בעזרת ICMP Echo","icmp echo"],
  ["169.254 APIPA",2,"כתובת אוטומטית שמחשב נותן לעצמו כשלא הגיע לשרת DHCP"],
- ["ipconfig /flushdns",4,"ניקוי מטמון ה־DNS במחשב Windows","dns cache"]
-].forEach(function(x){ INDEX.push({name:x[0], layer:x[1], desc:x[2], keys:x[0]+" "+(x[3]||"")}); });
+ ["ipconfig /flushdns",4,"ניקוי מטמון ה־DNS במחשב Windows","dns cache"],
+ ["Data נתונים",4,"יחידת המידע בשכבת היישום — ההודעה עצמה"],
+ ["Segment / Datagram מקטע",3,"יחידת המידע בשכבת התעבורה: Segment ב־TCP, ‏Datagram ב־UDP"],
+ ["Packet חבילה",2,"יחידת המידע בשכבת האינטרנט, עם כתובות IP של מקור ויעד"],
+ ["Frame מסגרת",1,"יחידת המידע בשכבת הגישה לרשת, עם כתובות MAC"],
+ ["Bits ביטים",1,"המידע על הקו עצמו: אותות חשמליים, אור או רדיו"],
+ ["WAN רשת רחבה",2,"רשת שמחברת אתרים מרוחקים, למשל דרך ספק האינטרנט"],
+ ["AP נקודת גישה Access Point",1,"מחברת מכשירי Wi-Fi לרשת המקומית","אקסס פוינט"],
+ ["פרוקסי Proxy",4,"מתווך בין המחשב לאינטרנט; הגדרות שגויות שלו חוסמות את הגלישה"],
+ ["אנקפסולציה Encapsulation",4,"עטיפת המידע בכותרת בכל שכבה בירידה אצל השולח, והסרת הכותרות בעלייה אצל המקבל","עטיפה","encap","איך חבילה נשלחת"],
+ ["מודל OSI",2,"שבע שכבות להשוואה מול ארבע שכבות TCP/IP","","osi","השוואה ל־OSI"],
+ ["TCP מול UDP",3,"השוואה בין הובלה אמינה ומסודרת להובלה מהירה בלי הבטחות","","tcpudp","TCP מול UDP"],
+ ["אבחון תקלות",1,"סדר בדיקות מהשכבה התחתונה לעליונה, לפי סימפטום","תקלה תקלות אבחון","trouble","אבחון תקלות"],
+ ["פירמידה",4,"ארבע שכבות TCP/IP, מהיישום למעלה ועד הגישה לרשת למטה","","pyramid","הפירמידה"],
+ ["חידון",4,"חמש שאלות לבדיקה עצמית עם משוב מיידי","","quiz","חידון"]
+].forEach(function(x){ INDEX.push({name:x[0], layer:x[1], desc:x[2], keys:x[0]+" "+(x[3]||""), target:x[4]||null, tag:x[5]||null}); });
 
 /* normalize Hebrew/English so wifi finds Wi-Fi, סוויץ finds סוויץ',
    final letters match regular ones, and maqaf/hyphen/slash all separate */
@@ -655,7 +671,9 @@ INDEX.forEach(function(e){
   e._port=e.port?norm(e.port):"";
   /* the "פורט:" label in protocol descriptions is display text, not a
      searchable term — otherwise searching פורט matches every protocol */
-  e._main=norm(e.name+" "+e.desc.replace("· פורט:","·")+" "+e.keys+" שכבה "+e.layer+" "+LAYER_NAMES[e.layer]);
+  /* the layer name/number is deliberately not appended here: it made
+     שכבה, יישום or a bare 2 match every entry in the layer */
+  e._main=norm(e.name+" "+e.desc.replace("· פורט:","·")+" "+e.keys);
   e._all=norm(e._main+" "+(e.full||""));
 });
 function tokenHit(tok, hay){
@@ -696,7 +714,7 @@ function doSearch(){
   var hits=[];
   INDEX.forEach(function(e,ei){
     if(!allHit(tokens,e._all)) return;
-    /* exact name or exact port first, then name match, then the layer
+    /* exact name or exact port first, then name matches and the layer
        itself, then mentions, then full-text-only matches */
     var exactName=e._name===q;
     var exactPort=tokens.length===1 && /^\d+$/.test(tokens[0]) && e._port &&
@@ -716,18 +734,26 @@ function doSearch(){
     if(seen[key]) return;
     seen[key]=1; deduped.push(h);
   });
-  hits=deduped;
+  hits=deduped.filter(function(h){
+    if(!h.e.full||h.rank<4) return true;
+    return !deduped.some(function(o){ return o!==h&&o.e.layer===h.e.layer&&o.rank<4; });
+  });
   var shown=hits.slice(0,14);
   stEl.textContent = !hits.length ?
     "לא נמצאה תוצאה עבור \""+raw+"\". נסו שם פרוטוקול, מספר פורט או מונח אחר." :
-    hits.length===1 ? "נמצאה תוצאה אחת. לחצו עליה כדי לפתוח את השכבה שלה." :
+    hits.length===1 ? "נמצאה תוצאה אחת. לחצו עליה כדי לעבור אליה." :
     "נמצאו "+hits.length+" תוצאות"+(hits.length>shown.length?" (מוצגות "+shown.length+" הראשונות)":"")+
-    ". לחצו על תוצאה כדי לפתוח את השכבה שלה.";
+    ". לחצו על תוצאה כדי לעבור אליה.";
   shown.forEach(function(h){
     var li=document.createElement("li"), b=document.createElement("button");
     b.type="button";
-    b.innerHTML="<strong><bdi>"+esc(h.e.name)+"</bdi></strong> <span class='tag l"+h.e.layer+"'>"+LAYER_NAMES[h.e.layer]+"</span> <span class='muted'>"+esc(h.e.desc)+"</span>";
+    b.innerHTML="<strong><bdi>"+esc(h.e.name)+"</bdi></strong> <span class='tag l"+h.e.layer+"'>"+esc(h.e.tag||LAYER_NAMES[h.e.layer])+"</span> <span class='muted'>"+esc(h.e.desc)+"</span>";
     b.addEventListener("click",function(){
+      if(h.e.target){
+        var sec=document.getElementById(h.e.target);
+        scrollToEl(sec); sec.focus({preventScroll:true});
+        return;
+      }
       renderLayer(h.e.layer);
       scrollToEl(detailEl);
       detailEl.focus({preventScroll:true});
@@ -910,10 +936,14 @@ QUIZ.forEach(function(item,qi){
         score=Object.keys(answered).filter(function(k){return answered[k];}).length;
     document.getElementById("quizScore").textContent =
       done===QUIZ.length ?
-        (score===1 ? "סיימתם: תשובה אחת נכונה מתוך "+QUIZ.length+"." :
+        (score===QUIZ.length ? "סיימתם: כל "+QUIZ.length+" התשובות נכונות." :
+         score===1 ? "סיימתם: תשובה אחת נכונה מתוך "+QUIZ.length+"." :
+         score===0 ? "סיימתם בלי תשובות נכונות מתוך "+QUIZ.length+"." :
                      "סיימתם: "+score+" מתוך "+QUIZ.length+" תשובות נכונות.") :
-        "עניתם על "+done+" מתוך "+QUIZ.length+" שאלות, "+
-        (score===1 ? "תשובה אחת נכונה עד כה." : score+" נכונות עד כה.");
+        (done===1 ? "עניתם על שאלה אחת מתוך "+QUIZ.length+", " :
+                    "עניתם על "+done+" מתוך "+QUIZ.length+" שאלות, ")+
+        (score===1 ? "תשובה אחת נכונה עד כה." :
+         score===0 ? "עדיין בלי תשובה נכונה." : score+" נכונות עד כה.");
   });
 });
 </script>
